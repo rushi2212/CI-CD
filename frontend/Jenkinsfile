@@ -1,0 +1,17 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Deploy Express') {
+            steps {
+                sshagent(['ec2-ssh']) {
+                    bat '''
+                    "C:\\Program Files\\Git\\usr\\bin\\ssh.exe" -o StrictHostKeyChecking=no ubuntu@13.235.77.35 "sudo docker pull rushikesh220703/rushikesh-docker-frontend:latest && sudo docker stop express-app || true && sudo docker rm express-app || true && sudo docker run -d --name express-app -p 3000:3000 rushikesh220703/rushikesh-docker-frontend:latest"
+                    '''
+                }
+            }
+        }
+
+    }
+}
